@@ -1,5 +1,4 @@
 import {
-  Baby,
   Bell,
   BookOpen,
   CalendarDays,
@@ -11,69 +10,17 @@ import {
   Menu,
   MessageCircle,
   Search,
-  ShieldCheck,
   Sparkles,
   Star,
   WandSparkles
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
-
-type Route = "finder" | "recommendations" | "detail" | "dashboard";
-
-const navItems: Array<{ route: Route; label: string }> = [
-  { route: "finder", label: "礼品查找器" },
-  { route: "recommendations", label: "智能推荐" },
-  { route: "detail", label: "礼品解析" },
-  { route: "dashboard", label: "家长助手" }
-];
-
-const products = [
-  {
-    title: "云朵感官积木套装",
-    age: "6-18个月",
-    price: "¥189",
-    match: "98%",
-    tone: "blue",
-    tags: ["精细动作", "安全材质", "早教"],
-    summary: "柔软圆角与不同纹理帮助宝宝练习抓握、堆叠和触觉探索。"
-  },
-  {
-    title: "森林音乐启蒙盒",
-    age: "1-3岁",
-    price: "¥269",
-    match: "94%",
-    tone: "mint",
-    tags: ["节奏感", "亲子互动", "耐用"],
-    summary: "低分贝木质乐器组合，适合睡前或周末的轻松音乐游戏。"
-  },
-  {
-    title: "小小园艺观察站",
-    age: "3-5岁",
-    price: "¥229",
-    match: "91%",
-    tone: "peach",
-    tags: ["自然认知", "责任感", "创造力"],
-    summary: "用透明观察盒和成长卡片记录种子发芽，让礼物延续数周惊喜。"
-  }
-];
-
-const featureCards: Array<{ title: string; text: string; Icon: LucideIcon }> = [
-  { title: "安全优先", text: "过滤尖锐边缘、小零件风险和过高音量。", Icon: ShieldCheck },
-  { title: "按阶段匹配", text: "结合月龄发展任务，避免买得太早或太晚。", Icon: Baby },
-  { title: "少一点负担", text: "减少信息噪声，把选择压缩成可行动清单。", Icon: Heart }
-];
-
-const milestones = [
-  "开始主动模仿大人动作",
-  "喜欢重复搭建和推倒",
-  "对声音、颜色和触感更敏感",
-  "适合加入简单规则和轮流游戏"
-];
+import { featureCards, milestones, products } from "./giftData";
+import { getRouteFromSearch, navItems } from "./routes";
+import type { Route } from "./routes";
 
 function App() {
-  const readRoute = () =>
-    ((new URLSearchParams(window.location.search).get("page") as Route) || "finder");
+  const readRoute = () => getRouteFromSearch(window.location.search);
   const [route, setRoute] = useState<Route>(readRoute);
 
   useEffect(() => {
@@ -158,31 +105,27 @@ function FinderPage({ navigate }: { navigate: (route: Route) => void }) {
               <p>3 步生成温柔、实用的推荐清单</p>
             </div>
           </div>
-          <label>
-            宝宝年龄
-            <select defaultValue="1-3">
-              <option value="0-1">0-12个月</option>
-              <option value="1-3">1-3岁</option>
-              <option value="3-5">3-5岁</option>
-            </select>
-          </label>
-          <label>
-            礼物目标
+          <label htmlFor="baby-age">宝宝年龄</label>
+          <select id="baby-age" name="babyAge" defaultValue="1-3">
+            <option value="0-1">0-12个月</option>
+            <option value="1-3">1-3岁</option>
+            <option value="3-5">3-5岁</option>
+          </select>
+          <div className="field-group">
+            <span className="field-label">礼物目标</span>
             <div className="chip-grid">
               <span>精细动作</span>
               <span>语言启蒙</span>
               <span>创造力</span>
               <span>亲子互动</span>
             </div>
-          </label>
-          <label>
-            预算
-            <div className="range-row">
-              <span>¥100</span>
-              <input type="range" min="100" max="800" defaultValue="300" />
-              <span>¥800</span>
-            </div>
-          </label>
+          </div>
+          <label htmlFor="gift-budget">预算</label>
+          <div className="range-row">
+            <span>¥100</span>
+            <input id="gift-budget" name="giftBudget" type="range" min="100" max="800" defaultValue="300" />
+            <span>¥800</span>
+          </div>
           <button className="primary-button full" onClick={() => navigate("recommendations")}>
             生成推荐
           </button>

@@ -40,3 +40,15 @@ http://localhost:5173
 - `520px` 以下压缩卡片、按钮和导航，适配窄屏手机
 
 设计系统颜色、字体、圆角和空间节奏来自 Stitch 的 `Nursery Smart Assistant` 设计主题。
+
+## 测试
+
+```bash
+npm run build
+npm run test:unit
+npm run test:e2e
+```
+
+完整测试计划和最新执行报告见 `docs/TEST_PLAN.md`、`docs/TEST_REPORT.md`。
+
+MCP 浏览器测试与调试步骤见 `docs/MCP_TESTING_AND_DEBUGGING.md`。

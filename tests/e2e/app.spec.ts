@@ -7,7 +7,7 @@ const pages = [
   { path: "/?page=dashboard", heading: "你的育儿礼物助手" }
 ];
 
-test.describe("Nursery gift assistant", () => {
+test.describe("Nursery gift assistant E2E", () => {
   for (const pageInfo of pages) {
     test(`renders ${pageInfo.path}`, async ({ page }) => {
       await page.goto(pageInfo.path);
@@ -30,6 +30,24 @@ test.describe("Nursery gift assistant", () => {
     await page.getByRole("button", { name: "加入成长计划" }).click();
     await expect(page).toHaveURL(/page=dashboard/);
     await expect(page.getByRole("heading", { name: "你的育儿礼物助手" })).toBeVisible();
+  });
+
+  test("navigates between dashboard and recommendations", async ({ page, isMobile }) => {
+    test.skip(isMobile, "Desktop navigation is hidden on mobile");
+
+    await page.goto("/?page=dashboard");
+
+    await page.getByRole("button", { name: "查看推荐" }).click();
+    await expect(page).toHaveURL(/page=recommendations/);
+    await expect(page.getByText("云朵感官积木套装")).toBeVisible();
+
+    await page.getByRole("button", { name: "家长助手" }).click();
+    await expect(page).toHaveURL(/page=dashboard/);
+  });
+
+  test("falls back to finder for unknown pages", async ({ page }) => {
+    await page.goto("/?page=unknown");
+    await expect(page.getByRole("heading", { name: "给每个成长阶段，找到刚刚好的礼物。" })).toBeVisible();
   });
 
   test("keeps the mobile layout usable", async ({ page, isMobile }) => {

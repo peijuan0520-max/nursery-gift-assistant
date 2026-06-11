@@ -8,3 +8,4 @@ dist/
 .aws-ec2/
 playwright-report/
 test-results/
+.playwright-mcp/

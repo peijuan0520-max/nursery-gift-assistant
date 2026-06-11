@@ -280,9 +280,14 @@ p {
   margin-bottom: 0;
 }
 
-label {
+label,
+.field-group {
   display: grid;
   gap: 10px;
+}
+
+label,
+.field-label {
   color: var(--text);
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   font-weight: 700;
